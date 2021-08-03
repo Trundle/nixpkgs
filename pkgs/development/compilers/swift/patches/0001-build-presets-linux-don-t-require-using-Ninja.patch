@@ -2,12 +2,11 @@ Don't build Ninja, we use our own.
 
 --- a/utils/build-presets.ini
 +++ b/utils/build-presets.ini
-@@ -745,7 +745,7 @@ swiftpm
- 
- dash-dash
+@@ -779,7 +779,6 @@ xctest
+ libicu
+ libcxx
  
 -build-ninja
-+# build-ninja
+ install-llvm
  install-swift
  install-lldb
- install-llbuild

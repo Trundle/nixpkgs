@@ -12,8 +12,8 @@
 , swig
 , bash
 , libxml2
-, clang
-, python
+, clang_12
+, python3
 , ncurses
 , libuuid
 , libbsd
@@ -35,7 +35,7 @@
 }:
 
 let
-  version = "5.1.1";
+  version = "5.4.2";
 
   fetch = { repo, sha256, fetchSubmodules ? false }:
     fetchFromGitHub {
@@ -46,64 +46,82 @@ let
     };
 
   sources = {
-    llvm = fetch {
-      repo = "swift-llvm";
-      sha256 = "00ldd9dby6fl6nk3z17148fvb7g9x4jkn1afx26y51v8rwgm1i7f";
-    };
-    compilerrt = fetch {
-      repo = "swift-compiler-rt";
-      sha256 = "1431f74l0n2dxn728qp65nc6hivx88fax1wzfrnrv19y77br05wj";
-    };
-    clang = fetch {
-      repo = "swift-clang";
-      sha256 = "0n7k6nvzgqp6h6bfqcmna484w90db3zv4sh5rdh89wxyhdz6rk4v";
-    };
-    clangtools = fetch {
-      repo = "swift-clang-tools-extra";
-      sha256 = "0snp2rpd60z239pr7fxpkj332rkdjhg63adqvqdkjsbrxcqqcgqa";
+    llvmProject = fetch {
+      repo = "llvm-project";
+      sha256 = "lYJhrd/MyAMiOWljsRpE07tF16o4LNnBkb+UKFpq0Jg=";
     };
     indexstore = fetch {
       repo = "indexstore-db";
-      sha256 = "1gwkqkdmpd5hn7555dpdkys0z50yh00hjry2886h6rx7avh5p05n";
+      sha256 = "w+7YGMoBGYDUQQDvig7y6wisfSfHNNRAsGw0KXCE46o=";
     };
     sourcekit = fetch {
       repo = "sourcekit-lsp";
-      sha256 = "0k84ssr1k7grbvpk81rr21ii8csnixn9dp0cga98h6i1gshn8ml4";
+      sha256 = "7JEtldbvLPv6xpQEXDnXyi8tCpFv5Vcnt1BYTYHaqQo=";
     };
     cmark = fetch {
       repo = "swift-cmark";
-      sha256 = "079smm79hbwr06bvghd2sb86b8gpkprnzlyj9kh95jy38xhlhdnj";
-    };
-    lldb = fetch {
-      repo = "swift-lldb";
-      sha256 = "0j787475f0nlmvxqblkhn3yrvn9qhcb2jcijwijxwq95ar2jdygs";
+      sha256 = "f0BoTs4HYdx/aJ9HIGCWMalhl8PvClWD6R4QK3qSgAw=";
     };
     llbuild = fetch {
       repo = "swift-llbuild";
-      sha256 = "1n2s5isxyl6b6ya617gdzjbw68shbvd52vsfqc1256rk4g448v8b";
+      sha256 = "8R47eruh1Y+houFqRHRyTeXCImOXJSCEz4GVlVSR+jQ=";
     };
     pm = fetch {
       repo = "swift-package-manager";
-      sha256 = "1a49jmag5mpld9zr96g8a773334mrz1c4nyw38gf4p6sckf4jp29";
+      sha256 = "/W/ApbKvMzDtUMb04JiYl4jqsod/iDPor6q3SL+1kRY=";
     };
     xctest = fetch {
       repo = "swift-corelibs-xctest";
-      sha256 = "0rxy9sq7i0s0kxfkz0hvdp8zyb40h31f7g4m0kry36qk82gzzh89";
+      sha256 = "uZCzCfX2RSjKxfGwoakroeqLLvQdAgp19yJkD1BBhgE=";
     };
     foundation = fetch {
       repo = "swift-corelibs-foundation";
-      sha256 = "1iiiijsnys0r3hjcj1jlkn3yszzi7hwb2041cnm5z306nl9sybzp";
+      sha256 = "KRGZm9BFx4yF4KxyGu3TmLfrXHRMcWTRjBCeSkVtyss=";
     };
     libdispatch = fetch {
       repo = "swift-corelibs-libdispatch";
-      sha256 = "0laqsizsikyjhrzn0rghvxd8afg4yav7cbghvnf7ywk9wc6kpkmn";
+      sha256 = "Vzu1dVkePxpnd/y6pgrQcKwaBb7BFecGyYLEniFghug=";
       fetchSubmodules = true;
+    };
+    swift-argument-parser = fetchFromGitHub rec {
+      owner = "apple";
+      repo = "swift-argument-parser";
+      rev = "0.3.0";
+      sha256 = "zeFgAzIR9GitaQlBZ9Fb4poULJO8nYQFCQQp5yw8e5c=";
+      name = "${repo}-${rev}-src";
+    };
+    swift-driver = fetch {
+      repo = "swift-driver";
+      sha256 = "35g88FM0tQgSOQCJFjx39A0Q3uFV85kNOmdjBccRCMg=";
+    };
+    swift-format = fetch {
+      repo = "swift-format";
+      sha256 = "fJxXpe/xCs1bZj3aUp5dUObAy9+XSQLlwUHl2Sk2kJg=";
+    };
+    swift-syntax = fetch {
+      repo = "swift-syntax";
+      sha256 = "UjXwwvOh0OKfjEQHsV/z2MuJRO1IMD6h7GeAt1J/Kvk=";
+    };
+    swift-tools-support-core = fetch {
+      repo = "swift-tools-support-core";
+      sha256 = "ZPUZMzd5rMUyiEHQg6K3KZd7Q7Npbnrz76dfEicS9R0=";
     };
     swift = fetch {
       repo = "swift";
-      sha256 = "0m4r1gzrnn0s1c7haqq9dlmvpqxbgbkbdfmq6qaph869wcmvdkvy";
+      sha256 = "e/HUnMxBIqsMK79BePVZOAAbYfScTxGiE2HMevnEM2M=";
+    };
+    yams = fetchFromGitHub rec {
+      owner = "jpsim";
+      repo = "Yams";
+      rev = "4.0.2";
+      sha256 = "cTkCAwxxLc35laOon1ZXXV8eAxX02oDolJyPauhZado=";
+      name = "${repo}-${rev}-src";
     };
   };
+
+  pythonWithPackages = python3.withPackages (ps: [
+    ps.six
+  ]);
 
   devInputs = [
     curl
@@ -142,18 +160,18 @@ stdenv.mkDerivation {
     ninja
     perl
     pkg-config
-    python
+    pythonWithPackages
     rsync
     which
   ];
   buildInputs = devInputs ++ [
-    clang
+    clang_12
   ];
 
   # TODO: Revisit what's propagated and how
   propagatedBuildInputs = [
     libgit2
-    python
+    python3
   ];
   propagatedUserEnvPkgs = [ git pkg-config ];
 
@@ -164,28 +182,27 @@ stdenv.mkDerivation {
     cd src
     export SWIFT_SOURCE_ROOT=$PWD
 
-    cp -r ${sources.llvm} llvm
-    cp -r ${sources.compilerrt} compiler-rt
-    cp -r ${sources.clang} clang
-    cp -r ${sources.clangtools} clang-tools-extra
+    cp -r ${sources.llvmProject} llvm-project
     cp -r ${sources.indexstore} indexstore-db
     cp -r ${sources.sourcekit} sourcekit-lsp
     cp -r ${sources.cmark} cmark
-    cp -r ${sources.lldb} lldb
     cp -r ${sources.llbuild} llbuild
     cp -r ${sources.pm} swiftpm
     cp -r ${sources.xctest} swift-corelibs-xctest
     cp -r ${sources.foundation} swift-corelibs-foundation
     cp -r ${sources.libdispatch} swift-corelibs-libdispatch
+    cp -r ${sources.swift-argument-parser} swift-argument-parser
+    cp -r ${sources.swift-driver} swift-driver
+    cp -r ${sources.swift-format} swift-format
+    cp -r ${sources.swift-syntax} swift-syntax
+    cp -r ${sources.swift-tools-support-core} swift-tools-support-core
     cp -r ${sources.swift} swift
+    cp -r ${sources.yams} yams
 
     chmod -R u+w .
   '';
 
   patchPhase = ''
-    # Glibc 2.31 fix
-    patch -p1 -i ${./patches/swift-llvm.patch}
-
     # Just patch all the things for now, we can focus this later
     patchShebangs $SWIFT_SOURCE_ROOT
 
@@ -197,15 +214,15 @@ stdenv.mkDerivation {
       -e 's|/bin/cp|${coreutils}/bin/cp|g' \
       -e 's|/usr/bin/file|${file}/bin/file|g'
 
-    substituteInPlace swift/stdlib/public/Platform/CMakeLists.txt \
-      --replace '/usr/include' "${stdenv.cc.libc.dev}/include"
+    substituteInPlace swift/cmake/modules/SwiftConfigureSDK.cmake \
+      --replace '"/usr/include"' "${stdenv.cc.libc.dev}/include"
     substituteInPlace swift/utils/build-script-impl \
       --replace '/usr/include/c++' "${gccForLibs}/include/c++"
-    patch -p1 -d swift -i ${./patches/glibc-arch-headers.patch}
     patch -p1 -d swift -i ${./patches/0001-build-presets-linux-don-t-require-using-Ninja.patch}
     patch -p1 -d swift -i ${./patches/0002-build-presets-linux-allow-custom-install-prefix.patch}
     patch -p1 -d swift -i ${./patches/0003-build-presets-linux-don-t-build-extra-libs.patch}
     patch -p1 -d swift -i ${./patches/0004-build-presets-linux-plumb-extra-cmake-options.patch}
+    patch -p1 -d swift -i ${./patches/0005-build-presets-linux-no-benchmarks.patch}
 
     sed -i swift/utils/build-presets.ini \
       -e 's/^test-installable-package$/# \0/' \
@@ -217,26 +234,17 @@ stdenv.mkDerivation {
       \
       -e 's/^swift-install-components=autolink.*$/\0;editor-integration/'
 
-    substituteInPlace clang/lib/Driver/ToolChains/Linux.cpp \
+    substituteInPlace llvm-project/clang/lib/Driver/ToolChains/Linux.cpp \
       --replace 'SysRoot + "/lib' '"${glibc}/lib" "'
-    substituteInPlace clang/lib/Driver/ToolChains/Linux.cpp \
+    substituteInPlace llvm-project/clang/lib/Driver/ToolChains/Linux.cpp \
       --replace 'SysRoot + "/usr/lib' '"${glibc}/lib" "'
-    patch -p1 -d clang -i ${./patches/llvm-toolchain-dir.patch}
-    patch -p1 -d clang -i ${./purity.patch}
+    patch -p1 -d llvm-project/clang -i ${./patches/llvm-toolchain-dir.patch}
+    patch -p1 -d llvm-project/clang -i ${./purity.patch}
 
     # Workaround hardcoded dep on "libcurses" (vs "libncurses"):
-    sed -i 's/curses/ncurses/' llbuild/*/*/CMakeLists.txt
+    find llbuild -name CMakeLists.txt -exec sed -i 's/curses/ncurses/' {} \;
     # uuid.h is not part of glibc, but of libuuid
     sed -i 's|''${GLIBC_INCLUDE_PATH}/uuid/uuid.h|${libuuid.dev}/include/uuid/uuid.h|' swift/stdlib/public/Platform/glibc.modulemap.gyb
-
-    # Compatibility with glibc 2.30
-    # Adapted from https://github.com/apple/swift-package-manager/pull/2408
-    patch -p1 -d swiftpm -i ${./patches/swift-package-manager-glibc-2.30.patch}
-    # https://github.com/apple/swift/pull/27288
-    patch -p1 -d swift -i ${fetchpatch {
-      url = "https://github.com/apple/swift/commit/f968f4282d53f487b29cf456415df46f9adf8748.patch";
-      sha256 = "1aa7l66wlgip63i4r0zvi9072392bnj03s4cn12p706hbpq0k37c";
-    }}
 
     PREFIX=''${out/#\/}
     substituteInPlace indexstore-db/Utilities/build-script-helper.py \
@@ -266,12 +274,12 @@ stdenv.mkDerivation {
 
   buildPhase = ''
     # explicitly include C++ headers to prevent errors where stdlib.h is not found from cstdlib
-    export NIX_CFLAGS_COMPILE="$(< ${clang}/nix-support/libcxx-cxxflags) $NIX_CFLAGS_COMPILE"
+    export NIX_CFLAGS_COMPILE="$(< ${clang_12}/nix-support/libcxx-cxxflags) $NIX_CFLAGS_COMPILE"
     # During the Swift build, a full local LLVM build is performed and the resulting clang is invoked.
     # This compiler is not using the Nix wrappers, so it needs some help to find things.
     export NIX_LDFLAGS_BEFORE="-rpath ${gccForLibs.lib}/lib -L${gccForLibs.lib}/lib $NIX_LDFLAGS_BEFORE"
     # However, we want to use the wrapped compiler whenever possible.
-    export CC="${clang}/bin/clang"
+    export CC="${clang_12}/bin/clang"
 
     # fix for https://bugs.llvm.org/show_bug.cgi?id=39743
     # see also https://forums.swift.org/t/18138/15
@@ -331,9 +339,5 @@ stdenv.mkDerivation {
     # Swift doesn't support 32bit Linux, unknown on other platforms.
     platforms = platforms.linux;
     badPlatforms = platforms.i686;
-    broken = true; # 2021-01-29
-    knownVulnerabilities = [
-      "CVE-2020-9861"
-    ];
   };
 }

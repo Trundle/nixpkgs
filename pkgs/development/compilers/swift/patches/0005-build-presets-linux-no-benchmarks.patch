@@ -1,0 +1,17 @@
+Disable benchmarks, because they don't search the Swift toolchain under our prefix
+
+diff --git a/utils/build-presets.ini b/utils/build-presets.ini
+index 5d5b45c6413..22af2405005 100644
+--- a/utils/build-presets.ini
++++ b/utils/build-presets.ini
+@@ -800,8 +800,8 @@ build-swift-stdlib-unittest-extra
+ 
+ test-installable-package
+ 
+-# Build the benchmarks against the toolchain.
+-toolchain-benchmarks
++# Don't build the benchmarks against the toolchain.
++skip-build-benchmarks
+ 
+ # Path to the root of the installation filesystem.
+ install-destdir=%(install_destdir)s
