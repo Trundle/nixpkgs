@@ -1,23 +1,23 @@
-Disable targets, where we use Nix packages.
-
+diff --git a/utils/build-presets.ini b/utils/build-presets.ini
+index 8a4091acff3..3758b7abdaa 100644
 --- a/utils/build-presets.ini
 +++ b/utils/build-presets.ini
-@@ -776,8 +776,6 @@
- llbuild
+@@ -818,8 +818,6 @@
  swiftpm
+ swift-driver
  xctest
 -libicu
 -libcxx
-
- dash-dash
-
-@@ -785,9 +785,7 @@
- install-llbuild
+ swiftdocc
+ 
+ # build-ninja
+@@ -830,9 +828,7 @@
  install-swiftpm
+ install-swift-driver
  install-xctest
 -install-libicu
  install-prefix=%(install_prefix)s
 -install-libcxx
  install-sourcekit-lsp
+ install-swiftdocc
  build-swift-static-stdlib
- build-swift-static-sdk-overlay
