@@ -1,0 +1,37 @@
+diff --git a/src/sinks/azure_monitor_logs.rs b/src/sinks/azure_monitor_logs.rs
+index ee14a1b88..6c263f95d 100644
+--- a/src/sinks/azure_monitor_logs.rs
++++ b/src/sinks/azure_monitor_logs.rs
+@@ -152,10 +152,14 @@ impl SinkConfig for AzureMonitorLogsConfig {
+             .limit_max_bytes(MAX_BATCH_SIZE)?
+             .into_batch_settings()?;
+ 
++        println!("before creating TlsSettings");
+         let tls_settings = TlsSettings::from_options(&self.tls)?;
++        println!("TlsSettings created");
+         let client = HttpClient::new(Some(tls_settings), &cx.proxy)?;
++        println!("Client created");
+ 
+         let sink = AzureMonitorLogsSink::new(self)?;
++        println!("Sink created");
+         let request_settings = self.request.unwrap_with(&TowerRequestConfig::default());
+ 
+         let healthcheck = healthcheck(sink.clone(), client.clone()).boxed();
+@@ -169,6 +173,7 @@ impl SinkConfig for AzureMonitorLogsConfig {
+         )
+         .sink_map_err(|error| error!(message = "Fatal azure_monitor_logs sink error.", %error));
+ 
++        println!("This is success");
+         Ok((VectorSink::from_event_sink(sink), healthcheck))
+     }
+ 
+@@ -295,7 +300,9 @@ impl AzureMonitorLogsSink {
+         let body = crate::serde::json::to_bytes(&events)?.freeze();
+         let len = body.len();
+ 
++        println!("Before request");
+         let mut request = Request::post(self.uri.clone()).body(body)?;
++        println!("After request");
+         let rfc1123date = chrono::Utc::now()
+             .format("%a, %d %b %Y %H:%M:%S GMT")
+             .to_string();
